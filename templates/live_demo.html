@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Flutter Multi-Device Interactive Live Simulator</title>
+
+  <!-- OpenGraph & Social Cards -->
+  <meta property="og:title" content="Flutter Multi-Device Interactive Live Simulator">
+  <meta property="og:description" content="Experience this authentic Flutter application across Desktop, Tablet, and Mobile viewports with dynamic auto-fit scaling.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../../responsive/comparisons/comparison_dashboard.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flutter Multi-Device Interactive Live Simulator">
+  <meta name="twitter:description" content="Experience this authentic Flutter application across Desktop, Tablet, and Mobile viewports with dynamic auto-fit scaling.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #0b0f19;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Control Bar */
+    .control-bar {
+      min-height: 48px;
+      background: #0f172a;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      z-index: 100;
+      flex-shrink: 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: -0.3px;
+    }
+    .brand-badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .device-presets {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .device-presets::-webkit-scrollbar { display: none; }
+
+    .btn-preset {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+    .btn-preset:hover {
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .btn-preset.active {
+      background: #0284c7;
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .server-status-pill {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .status-online {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+    .status-offline {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .viewport-meta {
+      font-size: 12px;
+      color: #64748b;
+      font-family: monospace;
+      white-space: nowrap;
+    }
+    .btn-link {
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .btn-link:hover {
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    /* Stage Area with Touch & Auto-Fit */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 24px 16px;
+      background: radial-gradient(circle at center, #131b2e 0%, #080c14 100%);
+      min-height: calc(100vh - 60px);
+    }
+
+    /* Device Frame Container */
+    .device-scaler {
+      transform-origin: center top;
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: auto 0;
+    }
+    .device-frame {
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .device-frame.mobile-bezel {
+      border-radius: 44px;
+      border: 8px solid #1e293b;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.15);
+    }
+    .device-frame.tablet-bezel {
+      border-radius: 24px;
+      border: 10px solid #1e293b;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.15);
+    }
+    iframe {
+      border: none;
+      width: 100%;
+      height: 100%;
+      background: #0f172a;
+      display: block;
+    }
+
+    /* Loading Overlay */
+    .frame-loader {
+      position: absolute;
+      inset: 0;
+      background: #0b0f19;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 20;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+    .frame-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(56, 189, 248, 0.2);
+      border-top-color: #38bdf8;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* CORS / Server Prompt Overlay */
+    .server-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 15, 25, 0.95);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .server-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .prompt-card {
+      background: #1e293b;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 580px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      direction: ltr;
+    }
+    .prompt-icon {
+      font-size: 42px;
+      margin-bottom: 16px;
+    }
+    .prompt-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .prompt-card p {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .steps-box {
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .step-item:last-child {
+      margin-bottom: 0;
+    }
+    .step-badge {
+      background: #0284c7;
+      color: #fff;
+      font-weight: 700;
+      font-size: 11px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pulse-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    /* MOBILE-FIRST RESPONSIVE BREAKPOINTS */
+    @media (max-width: 768px) {
+      .control-bar {
+        padding: 8px 12px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .brand {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .device-presets {
+        width: 100%;
+        overflow-x: auto;
+        padding: 4px;
+        justify-content: flex-start;
+      }
+      .btn-preset {
+        padding: 6px 10px;
+        font-size: 11px;
+      }
+      .actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .viewport-meta, .server-status-pill {
+        display: none;
+      }
+      .stage {
+        padding: 16px 8px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Control Bar -->
+  <header class="control-bar">
+    <div class="brand">
+      <span id="appTitle">Flutter Demo</span>
+      <span class="brand-badge">Live Simulator</span>
+    </div>
+
+    <!-- Presets -->
+    <div class="device-presets" role="group" aria-label="Device Switcher">
+      <button class="btn-preset active" data-preset="desktop" onclick="handlePresetClick(this, 'desktop', 1440, 900, false)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>Desktop</span>
+      </button>
+      <button class="btn-preset" data-preset="ipad_land" onclick="handlePresetClick(this, 'ipad_land', 1366, 1024, true, 'tablet')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="2" width="18" height="20" rx="2" transform="rotate(90 12 12)"/></svg>
+        <span>iPad Pro</span>
+      </button>
+      <button class="btn-preset" data-preset="ipad_port" onclick="handlePresetClick(this, 'ipad_port', 1024, 1366, true, 'tablet')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/></svg>
+        <span>iPad Port</span>
+      </button>
+      <button class="btn-preset" data-preset="iphone" onclick="handlePresetClick(this, 'iphone', 390, 844, true, 'mobile')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+        <span>iPhone 14</span>
+      </button>
+    </div>
+
+    <!-- Actions & Meta -->
+    <div class="actions">
+      <span class="server-status-pill status-offline" id="serverPill">
+        <span style="width:6px; height:6px; border-radius:50%; background:currentColor;"></span>
+        <span id="serverPillText">Checking Server...</span>
+      </span>
+      <span class="viewport-meta" id="viewportMeta">1440 × 900 px (100%)</span>
+      <a class="btn-link" id="standaloneLink" href="./index.html" target="_blank" title="Open full screen in a new tab">
+        <span>Launch Fullscreen</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Stage Area with Dynamic Auto-Fit Scaler -->
+  <main class="stage" id="stage">
+    <div class="device-scaler" id="scaler">
+      <div class="device-frame" id="frame">
+        <div class="frame-loader" id="frameLoader">
+          <div class="spinner"></div>
+          <span>Loading Flutter Web Engine...</span>
+        </div>
+        <iframe id="appFrame" src="about:blank"></iframe>
+      </div>
+    </div>
+
+    <!-- Anti-White Screen Server Guidance Overlay -->
+    <div class="server-overlay hidden" id="serverOverlay">
+      <div class="prompt-card">
+        <div class="prompt-icon">🚀</div>
+        <h3>Start Local Server for Live Preview</h3>
+        <p>
+          Flutter Web requires an active HTTP server for CanvasKit & WebAssembly assets.
+        </p>
+
+        <div class="steps-box">
+          <div class="step-item">
+            <div class="step-badge">1</div>
+            <div>Run <code>run_demo.bat</code> (Windows) or <code>run_demo.sh</code> (macOS/Linux)</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge">2</div>
+            <div>Keep the terminal open (runs on <code>http://127.0.0.1:5055</code>)</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge">3</div>
+            <div>This simulator detects the server and connects automatically</div>
+          </div>
+        </div>
+
+        <div class="pulse-status">
+          <div class="spinner" style="width:18px; height:18px; border-width:2px;"></div>
+          <span>Listening for local server on port 5055...</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let currentWidth = 1440;
+    let currentHeight = 900;
+    let currentType = 'desktop';
+    let serverOnline = false;
+
+    // Resolve Target Route Dynamically
+    function getTargetRoute() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryRoute = urlParams.get('route');
+      if (queryRoute) {
+        let cleanRoute = queryRoute.trim();
+        if (!cleanRoute.startsWith('/')) cleanRoute = '/' + cleanRoute;
+        return '#' + cleanRoute;
+      }
+      return '';
+    }
+
+    function getAppRelativePath() {
+      const isPresentation = window.location.pathname.includes('/presentations/');
+      const basePath = isPresentation ? '../../interactive_demo/web/index.html' : './index.html';
+      const route = getTargetRoute();
+      return route ? `${basePath}${route}` : basePath;
+    }
+
+    function handlePresetClick(btn, type, w, h, isMobile, bezelType) {
+      document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      setPreset(type, w, h, isMobile, bezelType);
+    }
+
+    function setPreset(type, w, h, isMobile, bezelType) {
+      currentWidth = w;
+      currentHeight = h;
+      currentType = type;
+
+      const frame = document.getElementById('frame');
+      frame.className = 'device-frame';
+      if (bezelType === 'mobile') {
+        frame.classList.add('mobile-bezel');
+      } else if (bezelType === 'tablet') {
+        frame.classList.add('tablet-bezel');
+      }
+
+      frame.style.width = w + 'px';
+      frame.style.height = h + 'px';
+
+      updateScaling();
+    }
+
+    function updateScaling() {
+      const stage = document.getElementById('stage');
+      const scaler = document.getElementById('scaler');
+      const meta = document.getElementById('viewportMeta');
+      if (!stage || !scaler || !meta) return;
+
+      const availW = Math.max(stage.clientWidth - 24, 100);
+      const availH = Math.max(stage.clientHeight - 24, 100);
+
+      let scale = 1.0;
+      if (currentWidth > availW || currentHeight > availH) {
+        const scaleW = availW / currentWidth;
+        const scaleH = availH / currentHeight;
+        scale = Math.min(scaleW, scaleH);
+      }
+
+      // Responsive mobile scaling guard
+      if (window.innerWidth <= 768 && currentWidth <= 420) {
+        scale = Math.min(availW / currentWidth, 1.0);
+      }
+
+      scale = Math.max(scale, 0.22);
+      scaler.style.transform = `scale(${scale.toFixed(3)})`;
+      const pct = Math.round(scale * 100);
+      meta.textContent = `${currentWidth} × ${currentHeight} px (${pct}%)`;
+    }
+
+    // Protocol & Server Health Probe
+    function checkServer() {
+      const isHttp = window.location.protocol.startsWith('http');
+      const relPath = getAppRelativePath();
+
+      if (isHttp) {
+        setServerState(true, relPath);
+        return;
+      }
+
+      const img = new Image();
+      let done = false;
+
+      const onSuccess = () => {
+        if (done) return;
+        done = true;
+        const route = getTargetRoute();
+        const fullUrl = 'http://127.0.0.1:5055/interactive_demo/web/index.html' + route;
+        setServerState(true, fullUrl);
+      };
+
+      const onFail = () => {
+        if (done) return;
+        done = true;
+        setServerState(false);
+      };
+
+      img.onload = onSuccess;
+      img.onerror = () => {
+        fetch('http://127.0.0.1:5055/interactive_demo/web/favicon.png', { mode: 'no-cors' })
+          .then(() => onSuccess())
+          .catch(() => onFail());
+      };
+
+      img.src = 'http://127.0.0.1:5055/interactive_demo/web/favicon.png?_t=' + Date.now();
+      setTimeout(() => { if (!done) onFail(); }, 1200);
+    }
+
+    function setServerState(online, appUrl) {
+      serverOnline = online;
+      const pill = document.getElementById('serverPill');
+      const pillText = document.getElementById('serverPillText');
+      const overlay = document.getElementById('serverOverlay');
+      const appFrame = document.getElementById('appFrame');
+      const standalone = document.getElementById('standaloneLink');
+
+      if (online) {
+        pill.className = 'server-status-pill status-online';
+        pillText.textContent = 'Server Online';
+        overlay.classList.add('hidden');
+        if (appUrl && (appFrame.src === 'about:blank' || !appFrame.src)) {
+          appFrame.src = appUrl;
+          if (standalone) standalone.href = appUrl;
+        }
+      } else {
+        pill.className = 'server-status-pill status-offline';
+        pillText.textContent = 'Server Offline';
+        overlay.classList.remove('hidden');
+      }
+    }
+
+    // Dynamic config injection
+    function loadConfig() {
+      const isPresentation = window.location.pathname.includes('/presentations/');
+      const cfgPath = isPresentation ? '../../interactive_demo/demo_config.json' : './demo_config.json';
+
+      fetch(cfgPath)
+        .then(res => res.json())
+        .then(cfg => {
+          if (cfg.appName) {
+            document.getElementById('appTitle').textContent = cfg.appName;
+            document.title = `${cfg.appName} — Multi-Device Live Simulator`;
+          }
+          if (cfg.deployment && cfg.deployment.standalone_app_url) {
+            const actions = document.querySelector('.actions');
+            if (actions && !document.getElementById('liveBadge')) {
+              const b = document.createElement('a');
+              b.id = 'liveBadge';
+              b.className = 'btn-link';
+              b.href = cfg.deployment.live_base_url || cfg.deployment.standalone_app_url;
+              b.target = '_blank';
+              b.style.cssText = 'background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3);';
+              b.innerHTML = '<span>● Live Deployed</span>';
+              actions.insertBefore(b, actions.firstChild);
+            }
+          }
+        })
+        .catch(() => {});
+    }
+
+    window.addEventListener('load', () => {
+      const frame = document.getElementById('frame');
+      const appFrame = document.getElementById('appFrame');
+      const frameLoader = document.getElementById('frameLoader');
+
+      // Mobile Responsive Default Detection!
+      if (window.innerWidth <= 768) {
+        document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
+        const phoneBtn = document.querySelector('.btn-preset[data-preset="iphone"]');
+        if (phoneBtn) phoneBtn.classList.add('active');
+        setPreset('iphone', 390, 844, true, 'mobile');
+      } else {
+        frame.style.width = currentWidth + 'px';
+        frame.style.height = currentHeight + 'px';
+        updateScaling();
+      }
+
+      loadConfig();
+
+      // Smooth loader dismiss when iframe finishes loading
+      appFrame.addEventListener('load', () => {
+        if (appFrame.src !== 'about:blank') {
+          setTimeout(() => {
+            frameLoader.classList.add('hidden');
+          }, 400);
+        }
+      });
+
+      // HTTP immediate load vs File auto-probe
+      if (window.location.protocol.startsWith('http')) {
+        setServerState(true, getAppRelativePath());
+      } else {
+        checkServer();
+        setInterval(checkServer, 1500);
+      }
+    });
+
+    window.addEventListener('resize', updateScaling);
+    window.addEventListener('orientationchange', () => setTimeout(updateScaling, 200));
+  </script>
+</body>
+</html>

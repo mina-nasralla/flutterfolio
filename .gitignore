@@ -1,0 +1,22 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Backups & OS clutter
+*.bak
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets & local environment
+.env
+.env.*
+
+# Generated Flutter portfolio build outputs
+portfolio_assets/
+dist_gh_pages/
+build/
+.dart_tool/
