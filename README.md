@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/hero_banner.png" alt="FlutterFolio v1.4.0 Hero Banner" width="100%" />
+  <img src="./assets/hero_banner.png" alt="FlutterFolio v1.5.0 Hero Banner" width="100%" />
 </p>
 
 <p align="center">
@@ -7,7 +7,7 @@
   <a href="https://github.com/mina-nasralla/flutterfolio/network/members"><img src="https://img.shields.io/github/forks/mina-nasralla/flutterfolio?style=for-the-badge&color=0284c7" alt="GitHub Forks" /></a>
   <a href="https://github.com/mina-nasralla/flutterfolio/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge" alt="MIT License" /></a>
   <a href="https://flutter.dev"><img src="https://img.shields.io/badge/Flutter-3.x%20Ready-38bdf8?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" /></a>
-  <a href="https://github.com/mina-nasralla/flutterfolio/releases"><img src="https://img.shields.io/badge/Version-v1.4.0-6366f1?style=for-the-badge" alt="Version v1.4.0" /></a>
+  <a href="https://github.com/mina-nasralla/flutterfolio/releases"><img src="https://img.shields.io/badge/Version-v1.5.0-6366f1?style=for-the-badge" alt="Version v1.5.0" /></a>
   <a href="https://mina-nasralla.github.io/portfolio/"><img src="https://img.shields.io/badge/Live%20Showcase-Explore%20Portfolio-eab308?style=for-the-badge&logo=googlechrome&logoColor=black" alt="Live Portfolio Showcase" /></a>
 </p>
 
@@ -62,7 +62,7 @@ flowchart LR
 3. **Isolated Demo Branching (Stage 3):** Creates an ephemeral `local-demo-<hex>` Git branch with `Safe-Boot` try/catch guards, leaving your main branch 100% untouched.
 4. **4-Viewport Canvas Sweep (Stage 4):** Playwright + `flutter-skill` drives the real compiled Flutter Web canvas across Mobile, Tablet Portrait, Tablet Landscape, and Desktop viewports.
 5. **Responsive Integrity & Overflow Audit (Stage 5):** Evaluates `RenderFlex` overflows, text truncation, and touch targets across all device sizes.
-6. **Isolated GitHub Pages Deployment (Stage 6):** Stages compiled web release into an isolated `.git` boundary and deploys to a public `<project>-demo` repository with zero `.dart` source leakage.
+6. **Unified Demos Hub & Anti-Suspension Protocol (Stage 6):** Deploys to a single unified public repository (`<owner>/flutter-demos/<project-name>/`) with zero repetitive API repo creation, keeping developer accounts 100% safe from automated spam flags.
 7. **Anti-404 Web Bundle Staging & Dual-Route Smoke Test:** Strictly enforces complete compiled web bundle (`index.html`, `flutter_bootstrap.js`, `main.dart.js`, `assets/`, `.nojekyll`) before push, eliminating 404s inside simulator iframes.
 8. **Lossless Executive PDF Dossiers (Stage 8):** Generates styled A4 executive PDF reports and vector Mermaid v11 architecture diagrams via `scripts/generate_pdfs.py`.
 9. **Personal Portfolio Auto-Integration (Stage 9):** Ingests `<PORTFOLIO_PATH>`, matches its design system, and embeds an in-place multi-device interactive testing simulator right inside your portfolio project cards!
@@ -73,9 +73,9 @@ flowchart LR
 
 ```text
 FlutterFolio/
-├── SKILL.md                          # Complete 9-stage autonomous skill specification (v1.4.0)
+├── SKILL.md                          # Complete 9-stage autonomous skill specification (v1.5.0)
 ├── README.md                         # Flagship repository documentation & showcase
-├── CHANGELOG.md                      # Version history (v1.0.0 -> v1.4.0)
+├── CHANGELOG.md                      # Version history (v1.0.0 -> v1.5.0)
 ├── LICENSE                           # MIT License
 ├── GITHUB_PUBLISH_CHECKLIST.md       # Copy-paste metadata, topics & release checklist
 ├── assets/
@@ -102,7 +102,7 @@ FlutterFolio/
 ├── references/
 │   └── DEPLOYMENT_GUIDE.md           # Full deployment handbook (GitHub Pages, Vercel, Netlify)
 └── releases/
-    └── FlutterFolio-v1.4.0.zip       # Ready-to-install Antigravity skill archive
+    └── FlutterFolio-v1.5.0.zip       # Ready-to-install Antigravity skill archive
 ```
 
 ---
@@ -110,7 +110,7 @@ FlutterFolio/
 ## 🚀 Installation & Quick Start
 
 ### Option 1: Install from Ready-to-Use ZIP (Fastest)
-Download `FlutterFolio-v1.4.0.zip` from [Releases](https://github.com/mina-nasralla/flutterfolio/releases) and extract into your Antigravity skills directory:
+Download `FlutterFolio-v1.5.0.zip` from [Releases](https://github.com/mina-nasralla/flutterfolio/releases) and extract into your Antigravity skills directory:
 * **Global (All Workspaces):**
   ```bash
   ~/.gemini/config/skills/flutterfolio/SKILL.md

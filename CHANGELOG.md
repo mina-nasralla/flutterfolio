@@ -2,6 +2,16 @@
 
 All notable architectural upgrades and releases for **FlutterFolio** (`flutterfolio`) are documented in this file.
 
+## [v1.5.0] — 2026-11-14
+### Added & Changed
+- **Unified Demos Hub Architecture (Stage 6):** Replaced repetitive single-repo spawning (`<project>-demo`) with a unified multi-project hub architecture (`<owner>/flutter-demos/<project-name>/`). Multiple Flutter project demos now coexist within distinct subdirectories of a single public GitHub Pages repository, preserving sibling projects upon each deployment.
+- **Anti-Suspension Safety Protocol (100% Anti-Abuse Protection):**
+  - Completely eliminated rapid automated `POST /user/repos` API calls that triggered GitHub's anti-abuse ML heuristics and automated account flagging.
+  - On repeat runs, the skill strictly performs legitimate Git commits/pushes to the existing unified repository with zero new repository creation.
+  - If a user explicitly chooses a standalone repository, the skill enforces a mandatory Human-in-the-Loop gate requiring the user to confirm or create the repository manually in the browser first.
+- **Subpath-Aware Base-Href & Asset Rewriting:** Automatically rewrites `<base href="/<demos_hub>/<project_name>/">` inside `dist_gh_pages/<project_name>/index.html` to guarantee subpath routing works out-of-the-box on GitHub Pages.
+- **Release Packaging:** Upgraded skill distribution archive to `releases/FlutterFolio-v1.5.0.zip`.
+
 ## [v1.4.0] — 2026-11-14
 ### Added & Changed
 - **Personal Portfolio Ingestion & Theme-Adaptive Live Test Injection (Stage 9):** Added autonomous integration capabilities for personal portfolios (`PORTFOLIO_PATH`) across HTML/CSS/JS, React/Next.js, Vue/Astro, and Flutter Web.
