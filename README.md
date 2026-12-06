@@ -12,7 +12,12 @@
 
 # FlutterFolio (`flutterfolio`)
 
-> 🚀 **Autonomous AI Agent Skill for Flutter Engineers & Teams:** Point it at any Flutter codebase and it sweeps 100% of screens across 4 responsive device viewports, builds high-DPI comparison matrices (`2400×1350`), generates lossless executive PDF dossiers with Mermaid v11 flowcharts, builds and stages a ready-to-publish Flutter Web bundle locally (with clear manual GitHub Pages steps — zero automated GitHub API/push), and **injects live, theme-adaptive multi-device testing labs directly into your personal developer portfolio!**
+> 🚀 **Autonomous AI Agent Skill for Flutter Engineers & Teams:** Point it at any Flutter codebase and it sweeps 100% of screens across 4 responsive device viewports, builds high-DPI comparison matrices (`2400×1350`), generates an app-themed responsive product landing page with pre-rendered Mermaid v11 user flows, exports a lossless executive PDF dossier, stages a ready-to-host Flutter Web bundle locally (**100% Zero-GitHub-Automation & Account-Safe**), and optionally integrates the live project directly into your personal developer portfolio.
+
+### ✨ What's New in `v1.7.0`
+- **🛡️ 100% Account-Safe Manual Hosting:** Zero automated `POST /user/repos`, zero `gh repo create`, zero auto-push scripts — stages `dist_gh_pages/` (with `responsive/` bundled + `open_web_build_terminal.bat/.sh`) and injects your Live Demo URL once you publish.
+- **🎨 App-Themed Responsive Landing Page (`showcase_presentation.html`):** Extracts your Flutter app's exact `brandTheme` palette, renders offline Mermaid v11 vector SVG flowcharts, and passes automated Playwright Mobile (`390×844`) & Desktop (`1440×900`) QA.
+- **📄 Lossless Executive PDF Suite (`generate_pdfs.py`):** Exports every `.md` and `.mmd` deliverable + `Portfolio_Complete_Dossier.pdf` with crisp tables, bounded screenshot sizing, and working absolute `file:///` links.
 
 ---
 
@@ -59,10 +64,8 @@ FlutterFolio/
 ├── LICENSE                           # MIT License
 ├── GITHUB_PUBLISH_CHECKLIST.md       # Copy-paste metadata, topics & release checklist
 ├── assets/
-│   ├── hero_banner.png               # 1600x500 Hero Banner
-│   ├── social_preview.png            # 1280x640 GitHub Social Preview card
-│   ├── portfolio_live_simulator.png  # In-place live simulator running inside portfolio
-│   ├── portfolio_screenshots_gallery.png # Dedicated screenshot carousel & lightbox
+│   ├── hero_banner.png               # 1600x900 v1.7.0 Hero Banner
+│   ├── social_preview.png            # 1280x640 GitHub & LinkedIn Social Preview card
 │   └── sample_comparison_matrix.png  # 2400x1350 4-viewport matrix sample
 ├── scripts/                          # Turnkey rendering & local preview tools
 │   ├── generate_comparisons.py       # 2400x1350 4-viewport compositor (Pillow + HarfBuzz)
