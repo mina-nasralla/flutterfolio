@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/hero_banner.png" alt="FlutterFolio v1.6.0 Hero Banner" width="100%" />
+  <img src="./assets/hero_banner.png" alt="FlutterFolio v1.7.0 Hero Banner" width="100%" />
 </p>
 
 <p align="center">
@@ -7,7 +7,7 @@
   <a href="https://github.com/mina-nasralla/flutterfolio/network/members"><img src="https://img.shields.io/github/forks/mina-nasralla/flutterfolio?style=for-the-badge&color=0284c7" alt="GitHub Forks" /></a>
   <a href="https://github.com/mina-nasralla/flutterfolio/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge" alt="MIT License" /></a>
   <a href="https://flutter.dev"><img src="https://img.shields.io/badge/Flutter-3.x%20Ready-38bdf8?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" /></a>
-  <a href="https://github.com/mina-nasralla/flutterfolio/releases"><img src="https://img.shields.io/badge/Version-v1.6.0-6366f1?style=for-the-badge" alt="Version v1.6.0" /></a>
+  <a href="https://github.com/mina-nasralla/flutterfolio/releases"><img src="https://img.shields.io/badge/Version-v1.7.0-6366f1?style=for-the-badge" alt="Version v1.7.0" /></a>
   <a href="https://mina-nasralla.github.io/portfolio/"><img src="https://img.shields.io/badge/Live%20Showcase-Explore%20Portfolio-eab308?style=for-the-badge&logo=googlechrome&logoColor=black" alt="Live Portfolio Showcase" /></a>
 </p>
 
@@ -51,9 +51,9 @@ flowchart LR
     B --> C["3. Isolated local-demo Branch"]
     C --> D["4. 4-Viewport Canvas Capture"]
     D --> E["5. Overflow & Media QA"]
-    E --> F["6. Comparison Matrix + PDF Dossier"]
-    F --> G["7. Local Web Bundle & Manual Publish Guide"]
-    G --> H["8. Data-Driven Showcase Portal"]
+    E --> F["6. Local Web Bundle & Manual Publish Guide"]
+    F --> G["7. App-Themed Showcase Landing Page"]
+    G --> H["8. Executive PDF Dossier & Flow SVGs"]
     H --> I["9. Theme-Adaptive Portfolio Injection"]
 ```
 
@@ -73,9 +73,9 @@ flowchart LR
 
 ```text
 FlutterFolio/
-├── SKILL.md                          # Complete 9-stage autonomous skill specification (v1.6.0)
+├── SKILL.md                          # Complete 9-stage autonomous skill specification (v1.7.0)
 ├── README.md                         # Flagship repository documentation & showcase
-├── CHANGELOG.md                      # Version history (v1.0.0 -> v1.6.0)
+├── CHANGELOG.md                      # Version history (v1.0.0 -> v1.7.0)
 ├── LICENSE                           # MIT License
 ├── GITHUB_PUBLISH_CHECKLIST.md       # Copy-paste metadata, topics & release checklist
 ├── assets/
@@ -87,6 +87,8 @@ FlutterFolio/
 ├── scripts/                          # Turnkey rendering & local preview tools
 │   ├── generate_comparisons.py       # 2400x1350 4-viewport compositor (Pillow + HarfBuzz)
 │   ├── generate_pdfs.py              # Lossless high-DPI A4 PDF & Mermaid v11 renderer
+│   ├── open_web_build_terminal.bat   # Windows manual web-build terminal shortcut (zero auto-push)
+│   ├── open_web_build_terminal.sh    # macOS/Linux manual web-build terminal shortcut (zero auto-push)
 │   ├── run_demo.bat                  # Windows local HTTP showcase launcher (port 5055)
 │   └── run_demo.sh                   # macOS/Linux local HTTP showcase launcher (port 5055)
 ├── templates/                        # Dynamic simulators & integration snippets
@@ -100,7 +102,7 @@ FlutterFolio/
 ├── references/
 │   └── DEPLOYMENT_GUIDE.md           # Full deployment handbook (GitHub Pages, Vercel, Netlify)
 └── releases/
-    └── FlutterFolio-v1.6.0.zip       # Ready-to-install Antigravity skill archive
+    └── FlutterFolio-v1.7.0.zip       # Ready-to-install Antigravity skill archive
 ```
 
 ---
@@ -108,7 +110,7 @@ FlutterFolio/
 ## 🚀 Installation & Quick Start
 
 ### Option 1: Install from Ready-to-Use ZIP (Fastest)
-Download `FlutterFolio-v1.6.0.zip` from [Releases](https://github.com/mina-nasralla/flutterfolio/releases) and extract into your Antigravity skills directory:
+Download `FlutterFolio-v1.7.0.zip` from [Releases](https://github.com/mina-nasralla/flutterfolio/releases) and extract into your Antigravity skills directory:
 * **Global (All Workspaces):**
   ```bash
   ~/.gemini/config/skills/flutterfolio/SKILL.md

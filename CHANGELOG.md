@@ -2,6 +2,17 @@
 
 All notable architectural upgrades and releases for **FlutterFolio** (`flutterfolio`) are documented in this file.
 
+## [v1.7.0] — 2026-12-06
+### Added & Improved
+- **App-Themed Responsive Product Landing Page (`showcase_presentation.html`):** Upgraded into a full product landing page + executive presentation adopting the target Flutter app's exact `brandTheme` palette, with smooth scroll-reveal animations, compact single-row mobile navbar + hamburger drawer, uniform open-document PDF buttons, and automated Playwright responsive QA (`390×844` & `1440×900`).
+- **Pre-Rendered Offline Mermaid v11 Vector SVGs:** Detailed multi-branch user flowcharts are pre-rendered to inline vector SVGs so they display crisply over `file://` and HTTPS without raw text or CDN/CORS failures.
+- **Hosted Showcase Asset Bundling (`dist_gh_pages/responsive/`):** Automatically attaches `responsive/` (`mobile/`, `tablet/`, `web/`, `comparisons/`) inside `dist_gh_pages/` and resolves `./responsive/...` vs `../../responsive/...` cleanly so all screenshots work both locally and on GitHub Pages.
+- **Executive PDF Engine Fixes (`generate_pdfs.py`):**
+  - Fixed GFM table separator parsing for single-hyphen centered columns (`:-:`).
+  - Fixed PDF table image overflow & page-break clipping (`max-height: 280px`, `width: auto`, auto column layout, and `.table-wide` wrapping).
+  - Resolved relative Markdown file links (`../responsive/...`) to valid absolute `file:///` URIs so clickable links inside exported PDFs open cleanly.
+- **100% Manual Hosting Terminal Shortcut:** Added `open_web_build_terminal.bat/.sh` (opens terminal directly inside `dist_gh_pages/` without executing any automated git or GitHub API action) and ensured `DEPLOYMENT_GUIDE.md` always includes the exact full absolute path.
+
 ## [v1.6.0] — 2026-12-06
 ### Changed (100% Zero-GitHub-Automation Safety Overhaul)
 - **Strict Local-Only Web Build & 100% Manual Hosting (Stage 6):** Completely removed `deploy_gh_pages.bat` and `deploy_gh_pages.sh` and prohibited generating any deployment scripts, GitHub repository creation (`POST /user/repos`, `gh repo create`), GitHub Pages API activation (`POST /repos/.../pages`), `git credential fill`, `git commit`, or `git push`.

@@ -493,18 +493,20 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 460px;
+      min-height: 480px;
       gap: 14px;
     }
     .viewer-display img {
       max-width: 100%;
-      max-height: 620px;
-      border-radius: 10px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
+      max-height: 640px;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8);
       border: 1px solid var(--border);
-      transition: opacity 0.2s ease;
+      transition: opacity 0.18s ease;
     }
-    .viewer-caption { font-size: 13px; color: var(--text-muted); text-align: center; max-width: 680px; }
+    .viewer-caption { font-size: 13px; color: var(--text-muted); text-align: center; max-width: 720px; }
 
     /* Comparisons */
     .comparison-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
@@ -701,12 +703,12 @@
     <div class="flow-grid" id="flowsGrid"></div>
   </section>
 
-  <!-- Interactive Multi-Device Screen Viewer -->
+  <!-- Interactive Multi-Device Screen Viewer (Works Both Locally & on Hosted GitHub Pages) -->
   <section class="section-wrap reveal" id="responsive-viewer">
     <div class="section-header">
       <span class="section-kicker">Authentic Captures</span>
       <h2>Interactive Multi-Device Screen Viewer</h2>
-      <p>Switch dynamically between authentic captures across Desktop, Tablet Landscape, Tablet Portrait, and Mobile.</p>
+      <p>Switch dynamically between authentic high-DPI captures across Desktop, iPad Pro, iPad Portrait, and iPhone 14.</p>
     </div>
     <div class="viewer-card">
       <div class="viewer-toolbar">
@@ -724,7 +726,7 @@
         </div>
       </div>
       <div class="viewer-display">
-        <img id="viewerImage" src="../../responsive/web/home.png" alt="Screen Preview" onerror="this.style.opacity='0.3';">
+        <img id="viewerImage" src="./responsive/web/home.png" alt="Screen Preview" onerror="this.style.opacity='0.3';">
         <div class="viewer-caption" id="viewerCaption"></div>
       </div>
     </div>
@@ -800,6 +802,23 @@
     let currentDevice = 'web';
     let loadedScreens = [];
 
+    function isInsidePresentationsSubdir() {
+      return window.location.pathname.replace(/\\/g, '/').includes('/portfolio/presentations/');
+    }
+
+    function resolveResponsivePrefix() {
+      return isInsidePresentationsSubdir() ? '../../responsive' : './responsive';
+    }
+
+    function normalizeAssetPath(p) {
+      if (!p) return '';
+      if (/^(https?:\/\/|data:)/i.test(p)) return p;
+      if (!isInsidePresentationsSubdir()) {
+        return p.replace(/^\.\.\/\.\.\//, './');
+      }
+      return p;
+    }
+
     function toggleMobileMenu() {
       const d = document.getElementById('mobileDrawer');
       if (d) d.classList.toggle('open');
@@ -833,8 +852,9 @@
       const metaObj = loadedScreens.find(s => s.id === screenId);
       if (cap) cap.textContent = metaObj && metaObj.description ? metaObj.description : '';
       img.style.opacity = '0.4';
+      const prefix = resolveResponsivePrefix();
       setTimeout(() => {
-        img.src = `../../responsive/${currentDevice}/${screenId}.png`;
+        img.src = `${prefix}/${currentDevice}/${screenId}.png`;
         img.style.opacity = '1';
       }, 100);
     }
@@ -987,7 +1007,6 @@
         const sel = document.getElementById('screenSelect');
         if (sel) {
           sel.innerHTML = cfg.screens.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.title || s.id)}</option>`).join('');
-          // Default to mobile viewport preview on smartphones
           if (window.innerWidth <= 768) {
             const mobileBtn = document.querySelectorAll('.btn-dev')[3];
             setDevice('mobile', mobileBtn);
@@ -1006,7 +1025,7 @@
             <div class="comp-item">
               <h3>${idx + 1}. ${escapeHtml(c.title)}</h3>
               <p>${escapeHtml(c.description || '')}</p>
-              <img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.title)}">
+              <img src="${escapeHtml(normalizeAssetPath(c.image))}" alt="${escapeHtml(c.title)}">
             </div>
           `).join('');
         }

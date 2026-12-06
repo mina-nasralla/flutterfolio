@@ -1,4 +1,4 @@
-# GitHub Repository Publish Checklist (`FlutterFolio v1.4.0`)
+# GitHub Repository Publish Checklist (`FlutterFolio v1.7.0`)
 
 Exact settings and copy-paste values for publishing the flagship open-source repository on GitHub.
 
@@ -42,6 +42,6 @@ showcase
 ---
 
 ## 4. GitHub Release Creation (Releases -> Draft a new release)
-- **Tag version:** `v1.4.0`
-- **Release title:** `FlutterFolio v1.4.0 — Personal Portfolio Ingestion, Interactive Zoom & Anti-404 Live Simulators`
-- **Binary asset:** Upload `releases/FlutterFolio-v1.4.0.zip`
+- **Tag version:** `v1.7.0`
+- **Release title:** `FlutterFolio v1.7.0 — Zero-GitHub-Automation, App-Themed Showcase & Lossless PDF Suite`
+- **Binary asset:** Upload `releases/FlutterFolio-v1.7.0.zip`

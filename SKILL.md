@@ -2,7 +2,7 @@
 
 name: flutterfolio
 
-version: 1.6.0
+version: 1.7.0
 
 description: End-to-end autonomous Flutter portfolio generation skill (FlutterFolio). Ingests and analyzes any Flutter project codebase, discovers 100% of screens and user flows, runs live application automation across Mobile, Tablet, and Web/Desktop viewports, captures genuine screenshots across every discovered route, detects responsive overflow issues, builds and stages a ready-to-host Flutter Web release bundle locally (zero automated GitHub repo creation, commits, or pushes — provides clear manual GitHub Pages steps), validates image integrity, renders lossless high-DPI styled executive PDF reports (with colored headings, formatted tables, embedded crisp screenshots, and Mermaid v11 vector diagrams) alongside Markdown deliverables, synthesizes complete professional portfolio assets, and autonomously ingests/adapts personal portfolios (HTML, React/Next.js, Vue, Astro, Flutter Web) with theme-matched interactive multi-device live simulators and visual flows (Stage 9).
 
@@ -10,7 +10,7 @@ description: End-to-end autonomous Flutter portfolio generation skill (FlutterFo
 
 
 
-# FlutterFolio `v1.6.0` — Unified Automation Skill (Zero-GitHub-Automation & Live URL Handoff Edition)
+# FlutterFolio `v1.7.0` — Unified Automation Skill (Zero-GitHub-Automation, App-Themed Showcase & Live URL Handoff Edition)
 
 
 
@@ -601,6 +601,7 @@ Never resize mobile images to fabricate tablet/desktop views, and **never stop a
    - Copy all compiled Flutter Web files (`index.html`, `main.dart.js`, `flutter_bootstrap.js`, `assets/`, `canvaskit/`, `icons/`, `manifest.json`, etc.) into `portfolio_assets/dist_gh_pages/`.
    - Copy `portfolio_assets/portfolio/presentations/live_demo.html` -> `portfolio_assets/dist_gh_pages/live_demo.html`.
    - Copy `portfolio_assets/portfolio/presentations/showcase_presentation.html` -> `portfolio_assets/dist_gh_pages/showcase.html`.
+   - **Attach Showcase Screenshots & Comparisons for Hosted Live Demo:** Copy `portfolio_assets/responsive/` (`mobile/`, `tablet/`, `web/`, `comparisons/`) -> `portfolio_assets/dist_gh_pages/responsive/` so that `showcase.html` resolves all multi-device screenshots and comparison matrices cleanly from `./responsive/...` when committed and pushed to GitHub Pages / Vercel / Netlify (zero broken images!).
    - Create an empty `portfolio_assets/dist_gh_pages/.nojekyll` file so GitHub Pages serves all Flutter assets cleanly.
 
 3. **Integrity & Source Code Protection Assertions (Anti-404 & Zero-Dart Guard):**
@@ -790,7 +791,7 @@ Synthesize the verified analysis, responsive captures, and interactive demo into
 
        "screens": [
 
-         { "id": "home", "title": "Home Dashboard", "description": "Primary multi-column workspace" }
+         { "id": "home", "title": "Home Dashboard", "route": "/home", "description": "Primary multi-column workspace" }
 
        ],
 
@@ -818,7 +819,8 @@ Synthesize the verified analysis, responsive captures, and interactive demo into
 
      ```
 
-   - Dynamically populates brand initials/title, hero landing copy, tech stack pills, metrics grid, **Overview / Problem & Solution**, **Core Features & Architecture cards**, **Interactive User Flows with Mermaid v11 diagrams & step pills**, `#screenSelect` multi-device viewer, `#comparisons` matrices, **Case Study highlights & PDF Dossier links**, `#themes-rtl` gallery, and live simulator/app links.
+   - **Smart Path-Aware Multi-Device Screenshot Viewer (`#responsive-viewer`):** Displays crisp high-DPI captures across Desktop (`1440×900`), iPad Pro (`1366×1024`), iPad Portrait (`1024×1366`), and iPhone 14 (`390×844`) for every screen in `screens[]`, automatically resolving `../../responsive/...` locally inside `portfolio/presentations/` and `./responsive/...` when hosted from `dist_gh_pages/showcase.html` (which bundles `dist_gh_pages/responsive/`).
+   - Dynamically populates brand initials/title, hero landing copy, tech stack pills, metrics grid, **Overview / Problem & Solution**, **Core Features & Architecture cards**, **Interactive User Flows with Mermaid v11 diagrams & step pills**, **Multi-Device Screen Viewer (`#responsive-viewer`)**, `#comparisons` matrices, **Case Study highlights & PDF Dossier links**, `#themes-rtl` gallery, and live simulator/app links.
 
 7. **`reports/execution_report.md` & `reports/limitations.md`**: Comprehensive test audit, responsive report summary, and environment notes.
 

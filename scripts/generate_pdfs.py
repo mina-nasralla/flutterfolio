@@ -112,7 +112,16 @@ def format_inline(text, base_dir, in_table=False):
 
     def _link_sub(m):
         label = html.escape(m.group(1))
-        url = html.escape(m.group(2).strip())
+        raw_url = m.group(2).strip()
+        if raw_url and not re.match(r'^(https?://|mailto:|tel:|file://|#)', raw_url, re.IGNORECASE):
+            try:
+                clean = raw_url.split("#")[0].split("?")[0]
+                resolved = (Path(clean) if os.path.isabs(clean) else (base_dir / clean)).resolve()
+                if resolved.exists():
+                    raw_url = resolved.as_uri()
+            except Exception:
+                pass
+        url = html.escape(raw_url)
         tag_slots.append(f'<a href="{url}">{label}</a>')
         return f"@@TAG_{len(tag_slots) - 1}@@"
 
