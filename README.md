@@ -8,7 +8,6 @@
   <a href="https://github.com/mina-nasralla/flutterfolio/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge" alt="MIT License" /></a>
   <a href="https://flutter.dev"><img src="https://img.shields.io/badge/Flutter-3.x%20Ready-38bdf8?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" /></a>
   <a href="https://github.com/mina-nasralla/flutterfolio/releases"><img src="https://img.shields.io/badge/Version-v1.7.0-6366f1?style=for-the-badge" alt="Version v1.7.0" /></a>
-  <a href="https://mina-nasralla.github.io/portfolio/"><img src="https://img.shields.io/badge/Live%20Showcase-Explore%20Portfolio-eab308?style=for-the-badge&logo=googlechrome&logoColor=black" alt="Live Portfolio Showcase" /></a>
 </p>
 
 # FlutterFolio (`flutterfolio`)
@@ -17,26 +16,7 @@
 
 ---
 
-### 🌟 Experience FlutterFolio Live in Action
-Witness how FlutterFolio generates multi-device captures and embeds a zero-latency, interactive Flutter simulator directly inside a real developer portfolio:
-* 🌐 **Live Portfolio Showcase:** [mina-nasralla.github.io/portfolio/#/project/sales-caller-id-system](https://mina-nasralla.github.io/portfolio/#/project/sales-caller-id-system)
-* 📱 **Standalone Live Simulator:** [mina-nasralla.github.io/calls-app-demo/live_demo.html](https://mina-nasralla.github.io/calls-app-demo/live_demo.html)
-
----
-
-## 📸 Real-World Portfolio Integration (Stage 9 Showcase)
-
-### 1. In-Place Interactive Device Simulator with Interactive Zoom & Sizing
-FlutterFolio extracts your portfolio's theme tokens (`AppTheme.gold`, dark surfaces, typography) and injects a real-time running Flutter Web app with responsive viewports (`Mobile`, `iPad / Tablet`, `Desktop`) and interactive frame zoom controls (`85%`, `100%`, `115%`, `130%`):
-
-![FlutterFolio In-Place Interactive Simulator](./assets/portfolio_live_simulator.png)
-
-### 2. Dedicated High-DPI Screenshots & Comparison Matrices Gallery
-Below the live simulator, FlutterFolio mounts an interactive carousel showcasing genuine high-resolution screenshots and 4-viewport comparison matrices with built-in Lightbox zoom:
-
-![FlutterFolio Dedicated Screenshots Gallery](./assets/portfolio_screenshots_gallery.png)
-
-### 3. Multi-Device Responsive Comparison Matrix (`2400×1350`)
+## 📸 Multi-Device Responsive Comparison Matrix (`2400×1350`)
 Every screen discovered during the 100% route sweep is captured from Mobile (`390×844`), Tablet Portrait (`1024×1366`), Tablet Landscape (`1366×1024`), and Desktop/Web (`1440×900`) viewports and composited via `scripts/generate_comparisons.py`:
 
 ![FlutterFolio Multi-Device Comparison Matrix](./assets/sample_comparison_matrix.png)
