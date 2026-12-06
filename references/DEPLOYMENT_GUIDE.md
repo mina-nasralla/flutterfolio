@@ -1,61 +1,74 @@
-# FlutterFolio — Web Deployment & Instant Live Preview Guide
+# FlutterFolio — Web Build & Manual Publishing Guide
 
-This guide explains how to deploy your interactive Flutter Web demo online for free so it opens cleanly in one click inside your portfolio without needing any local server, while keeping private source code repositories 100% protected.
+This guide explains how to host your compiled Flutter Web demo online for free (GitHub Pages, Vercel, or Netlify) while keeping your private source code and GitHub account **100% safe**.
+
+> **Zero GitHub Automation Policy:** FlutterFolio builds and stages the compiled web bundle locally inside `portfolio_assets/dist_gh_pages/` (with `0` `.dart` source files). It **never** creates GitHub repositories, calls GitHub APIs, commits, or pushes on your behalf.
 
 ---
 
 ## 1. Why Does the Live Demo Work Immediately Over HTTPS?
-When opening local files directly in a browser, the `file://` protocol blocks `fetch()` requests for Flutter fonts, `main.dart.js`, and Wasm bundles due to strict browser CORS / security policies.
-Once uploaded to any static web host over `https://`:
-- The browser loads all fonts, icons, assets, and Wasm/CanvasKit bundles cleanly without any security block.
-- The simulator (`live_demo.html`) automatically detects `https://` and boots the full interactive Flutter Web application inside Desktop, Tablet, and Mobile device frames.
+When opening local files directly in a browser, the `file://` protocol blocks `fetch()` requests for Flutter fonts, `main.dart.js`, and Wasm bundles due to browser CORS/security policies.
+Once uploaded to any static web host over `https://` (or previewed locally via `run_demo.bat` / `run_demo.sh` on `http://localhost:5055`):
+- The browser loads all fonts, icons, assets, and Wasm/CanvasKit bundles cleanly.
+- The simulator (`live_demo.html`) boots the full interactive Flutter Web application inside Desktop, Tablet, and Mobile device frames.
 
 ---
 
-## 2. Automated Deployment via `deploy_gh_pages` (Private Repo Isolation & Code Protection)
-The generated `portfolio_assets/` directory includes zero-touch deployment scripts:
-- **Windows:** run `deploy_gh_pages.bat`
-- **macOS / Linux:** run `deploy_gh_pages.sh`
+## 2. Option 1: Publish Manually on GitHub Pages (Recommended & 100% Safe)
 
-### How Does It Protect Your Private Source Code?
-1. **Strict Git Isolation Inside `dist_gh_pages/`:**
-   The script initializes a standalone Git repository inside `dist_gh_pages/.git` and locks `GIT_DIR` and `GIT_WORK_TREE`, ensuring Git never accesses or commits to your parent project's source repository.
-2. **Private Repo Check & Standalone Public `<project>-demo` Creation:**
-   * Free **GitHub Pages** sites require a **Public** repository.
-   * If your main project repository is **Private**, the script refuses to push `gh-pages` into it and never changes its visibility.
-   * Instead, it finds or creates an isolated public `<project_name>-demo` repository containing **only compiled release artifacts** (`0` `.dart` source files).
-3. **Automatic Live URL Injection:**
-   Computes `https://<user>.github.io/<project_name>-demo/` and injects the live URLs directly into `live_demo.html`, `showcase.html`, and `demo_config.json`.
-4. **Zero-Touch GitHub Pages Activation & Fast Reuse:**
-   Deploys the `gh-pages` branch, enables GitHub Pages automatically via `gh CLI` or the GitHub REST API, and skips redundant rebuilds/pushes when `DEPLOY_REUSE_IF_LIVE=1` detects the demo is already live.
+Your ready-to-publish compiled web bundle is staged locally at:
+`portfolio_assets/dist_gh_pages/`
 
----
+*(100% Manual Hosting — no deployment scripts are generated or used.)*
 
-### Cleanup Tip: Remove a Stray `gh-pages` Branch from a Private Source Repo
-If an earlier manual deployment accidentally created a `gh-pages` branch on your private source repository, delete it from your project root while keeping your source repository Private:
-```bash
-# Delete the stray branch from GitHub while keeping the repo Private
-git push origin --delete gh-pages
-
-# Delete the local branch if present
-git branch -D gh-pages
-```
+### Step-by-Step Instructions:
+1. **Create a Public Repository Manually in Your Browser:**
+   - Go to [https://github.com/new](https://github.com/new).
+   - Enter a repository name (for example: `my-app-demo` or a shared hub like `flutter-demos`).
+   - Set visibility to **Public** (required for free GitHub Pages) and click **Create repository**.
+2. **Update `<base href>` in `index.html` (for Subpath Hosting):**
+   - Open `portfolio_assets/dist_gh_pages/index.html`.
+   - If you are hosting at `https://<username>.github.io/<repo-name>/`, change `<base href="./">` to:
+     ```html
+     <base href="/<repo-name>/">
+     ```
+   - *(If you are hosting in a subfolder inside a shared hub repo, e.g., `flutter-demos/my-app/`, use `<base href="/flutter-demos/my-app/">`.)*
+3. **Upload the Contents of `portfolio_assets/dist_gh_pages/`:**
+   - **Method A (Web UI — No Git commands needed):**
+     In your new repository on GitHub, click **Add file -> Upload files**, drag all files and folders from inside `portfolio_assets/dist_gh_pages/` (including `.nojekyll`), and click **Commit changes**.
+   - **Method B (Manual Terminal Push with Your Own Git Identity):**
+     ```bash
+     cd portfolio_assets/dist_gh_pages
+     git init -b main
+     git add .
+     git commit -m "Publish Flutter Web demo"
+     git remote add origin https://github.com/<username>/<repo-name>.git
+     git push -u origin main
+     ```
+4. **Enable GitHub Pages:**
+   - In your repository on GitHub, open **Settings -> Pages**.
+   - Under **Build and deployment -> Source**, select **Deploy from a branch**.
+   - Choose branch `main` and folder `/ (root)`, then click **Save**.
+5. **Open Your Live Demo:**
+   - Standalone App: `https://<username>.github.io/<repo-name>/`
+   - Multi-Device Simulator: `https://<username>.github.io/<repo-name>/live_demo.html`
+   - Engineering Showcase: `https://<username>.github.io/<repo-name>/showcase.html`
 
 ---
 
 ## 3. Option 2: One-Click Hosting via Vercel
 **Vercel** provides free HTTPS certificates and global CDN edge caching:
 
-1. Sign in to [Vercel](https://vercel.com) with GitHub.
-2. Drag and drop `portfolio_assets` (or `dist_gh_pages`) into the Vercel dashboard.
+1. Sign in to [Vercel](https://vercel.com).
+2. Drag and drop `portfolio_assets/dist_gh_pages` into the Vercel dashboard.
 3. Vercel automatically reads the bundled `vercel.json` for SPA rewrites and immutable asset caching (`Cache-Control: immutable` for `.wasm`, `.js`, and fonts).
-4. Click **Deploy** to receive your permanent live URL (e.g., `https://your-app-demo.vercel.app`).
+4. Click **Deploy** to receive your live URL (e.g., `https://your-app-demo.vercel.app`).
 
 ---
 
 ## 4. Option 3: Instant Hosting via Netlify
 1. Open [Netlify](https://www.netlify.com).
-2. Drag and drop `portfolio_assets` (or `dist_gh_pages`) into Netlify Drop.
+2. Drag and drop `portfolio_assets/dist_gh_pages` into Netlify Drop.
 3. Netlify reads the included `netlify.toml` for clean routing and CORS headers.
 4. Your interactive demo goes live immediately over HTTPS.
 

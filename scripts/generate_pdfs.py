@@ -153,7 +153,7 @@ def is_table_separator(line):
     cells = parse_table_row(line)
     if not cells:
         return False
-    return all(re.match(r'^:?-{2,}:?$', c.replace(" ", "")) for c in cells if c or len(cells) == 1)
+    return all(re.match(r'^:?-{1,}:?$', c.replace(" ", "")) for c in cells if c or len(cells) == 1)
 
 
 def parse_alignments(sep_line):
@@ -260,7 +260,7 @@ def markdown_to_html(md_text, base_dir, strip_leading_h1=True):
                         f'<td style="text-align:{aligns[idx] if idx < len(aligns) else "start"}">{cell_html}</td>'
                     )
                 tr_html.append(f'<tr>{"".join(cell_parts)}</tr>')
-            wrap_cls = "table-wrap table-images" if has_img_cells else "table-wrap"
+            wrap_cls = "table-wrap table-images" if has_img_cells else ("table-wrap table-wide" if len(headers) >= 6 else "table-wrap")
             table_has_ar = any(has_arabic(h) for h in headers) or any(has_arabic(c) for r in rows for c in r)
             table_dir = 'rtl' if table_has_ar else 'ltr'
             out.append(
@@ -521,7 +521,16 @@ def build_styled_html_document(title, app_name, body_html, is_rtl=False, doc_sub
     table-layout: auto;
   }}
   .table-images table {{
+    table-layout: auto;
+  }}
+  .table-wide table {{
     table-layout: fixed;
+    font-size: 7.6pt;
+  }}
+  .table-wide th, .table-wide td {{
+    padding: 5px 6px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }}
   thead {{
     display: table-header-group;
@@ -673,27 +682,28 @@ def build_styled_html_document(title, app_name, body_html, is_rtl=False, doc_sub
   }}
   .img-card img {{
     max-width: 100%;
-    max-height: 660px;
+    max-height: 540px;
     width: auto;
     height: auto;
     border: 1px solid #cbd5e1;
+    border-radius: 6px;
     display: block;
     margin: 0 auto;
   }}
   .cell-img-wrap {{
     margin: 0;
-    padding: 0;
+    padding: 2px;
     text-align: center;
     break-inside: avoid;
     page-break-inside: avoid;
   }}
   .cell-img-wrap img {{
-    width: 100%;
+    width: auto;
     max-width: 100%;
-    max-height: 520px;
+    max-height: 280px;
     height: auto;
-    object-fit: contain;
     border: 1px solid #cbd5e1;
+    border-radius: 6px;
     display: block;
     margin: 0 auto;
   }}

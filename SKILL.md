@@ -2,15 +2,15 @@
 
 name: flutterfolio
 
-version: 1.5.0
+version: 1.6.0
 
-description: End-to-end autonomous Flutter portfolio generation skill (FlutterFolio). Ingests and analyzes any Flutter project codebase, discovers 100% of screens and user flows, runs live application automation across Mobile, Tablet, and Web/Desktop viewports, captures genuine screenshots across every discovered route, detects responsive overflow issues, detects/reuses existing GitHub Pages live demos cleanly without duplicate repos, validates image integrity, renders lossless high-DPI styled executive PDF reports (with colored headings, formatted tables, embedded crisp screenshots, and Mermaid v11 vector diagrams) alongside Markdown deliverables, synthesizes complete professional portfolio assets, and autonomously ingests/adapts personal portfolios (HTML, React/Next.js, Vue, Astro, Flutter Web) with theme-matched interactive multi-device live simulators and visual flows (Stage 9).
+description: End-to-end autonomous Flutter portfolio generation skill (FlutterFolio). Ingests and analyzes any Flutter project codebase, discovers 100% of screens and user flows, runs live application automation across Mobile, Tablet, and Web/Desktop viewports, captures genuine screenshots across every discovered route, detects responsive overflow issues, builds and stages a ready-to-host Flutter Web release bundle locally (zero automated GitHub repo creation, commits, or pushes — provides clear manual GitHub Pages steps), validates image integrity, renders lossless high-DPI styled executive PDF reports (with colored headings, formatted tables, embedded crisp screenshots, and Mermaid v11 vector diagrams) alongside Markdown deliverables, synthesizes complete professional portfolio assets, and autonomously ingests/adapts personal portfolios (HTML, React/Next.js, Vue, Astro, Flutter Web) with theme-matched interactive multi-device live simulators and visual flows (Stage 9).
 
 ---
 
 
 
-# FlutterFolio `v1.5.0` — Unified Automation Skill (Theme-Adaptive Personal Portfolio Ingestion & Live Test Injection Edition)
+# FlutterFolio `v1.6.0` — Unified Automation Skill (Zero-GitHub-Automation & Live URL Handoff Edition)
 
 
 
@@ -74,7 +74,7 @@ Every invocation of `FlutterFolio` MUST sequentially execute all 9 stages withou
 
 5. `Stage 5: Responsive Integrity & Overflow Audit`
 
-6. `Stage 6: Isolated GitHub Deployment (Mandatory ask_question Gate)`
+6. `Stage 6: Local Web Build, Bundle Staging & Manual GitHub Pages Guide (Zero Remote Git/API Actions)`
 
 7. `Stage 7: Dynamic Initial Route Resolution & Template Hardening`
 
@@ -168,21 +168,17 @@ The skill generates and writes all deliverables directly inside the target proje
 
 │   ├── generate_comparisons.py     # Automated side-by-side comparison compositor (Pillow + Playwright)
 
-│   ├── deploy_gh_pages.bat         # 1-click automated GitHub Pages deployer (Code Protection Mode)
-
-│   ├── deploy_gh_pages.sh          # 1-click automated GitHub Pages deployer for Unix/macOS
-
 │   ├── run_demo.bat                # Root convenience launcher (Windows)
 
 │   └── run_demo.sh                 # Root convenience launcher (Unix/macOS)
 
 │
 
-├── deploy_gh_pages.bat             # Root symlink/copy for instant access
+├── open_web_build_terminal.bat     # Opens terminal directly inside dist_gh_pages/ (100% manual git, zero auto-push)
 
-├── deploy_gh_pages.sh              # Root symlink/copy for instant access
+├── open_web_build_terminal.sh      # Unix/macOS shortcut opening terminal inside dist_gh_pages/
 
-├── DEPLOYMENT_GUIDE.md/.pdf        # Complete online hosting guide (GitHub Pages, Vercel, Netlify)
+├── DEPLOYMENT_GUIDE.md/.pdf        # 100% manual online hosting guide (GitHub Pages, Vercel, Netlify)
 
 ├── vercel.json                     # Instant 1-click Vercel deployment configuration
 
@@ -582,77 +578,79 @@ Never resize mobile images to fabricate tablet/desktop views, and **never stop a
 
 
 
-### Stage 6: Interactive Live Application Demo Delivery & Deployment Checkpoint
+### Stage 6: Local Web Build, Bundle Staging & Manual GitHub Pages Guide (Zero Remote Git/API Actions)
 
+> [!CAUTION]
+> **STRICT ZERO-GITHUB-AUTOMATION POLICY (100% ACCOUNT-SAFE):**
+> The agent and all generated scripts are **STRICTLY PROHIBITED** from:
+> - Creating GitHub repositories via API (`POST /user/repos`) or CLI (`gh repo create`).
+> - Enabling GitHub Pages via API (`POST /repos/.../pages`) or CLI (`gh api`).
+> - Running `git init`, `git add`, `git commit`, or `git push` for deployment.
+> - Reading or using GitHub credentials (`git credential fill`, `gh auth`).
+> - **Generating ANY deployment scripts** (`deploy_gh_pages.bat`, `deploy_gh_pages.sh`, or any `deploy*` shell/batch script). Deployment MUST remain 100% manual by the user!
+>
+> **Why:** Automated repository creation, force-pushing compiled JS/WASM bundles, and programmatic GitHub Pages activation trigger GitHub's anti-abuse systems and risk account suspension. The skill ONLY builds and stages the web bundle locally and gives the user clear manual steps to publish it themselves.
 
+#### Mandatory Local Staging Workflow (Execute Automatically):
 
-#### Pre-Flight Existing Demo Repo & GitHub Pages Verification (Time-Saver Gate — Run First):
+1. **Build the Production Flutter Web Release:**
+   - Run `flutter build web --release --no-tree-shake-icons --base-href "./"` inside `<PROJECT_PATH>` (if `portfolio_assets/interactive_demo/web/index.html` is not already present and up to date).
+   - Copy the compiled output from `build/web/` into `portfolio_assets/interactive_demo/web/`.
 
-Before creating repositories or pushing a new Web release — especially if `portfolio_assets/` was previously deleted and the skill is re-run on the same project — **check EVERY available signal** to verify whether a live GitHub Pages demo already exists:
+2. **Stage the Ready-to-Publish Static Bundle (`portfolio_assets/dist_gh_pages/`):**
+   - Copy all compiled Flutter Web files (`index.html`, `main.dart.js`, `flutter_bootstrap.js`, `assets/`, `canvaskit/`, `icons/`, `manifest.json`, etc.) into `portfolio_assets/dist_gh_pages/`.
+   - Copy `portfolio_assets/portfolio/presentations/live_demo.html` -> `portfolio_assets/dist_gh_pages/live_demo.html`.
+   - Copy `portfolio_assets/portfolio/presentations/showcase_presentation.html` -> `portfolio_assets/dist_gh_pages/showcase.html`.
+   - Create an empty `portfolio_assets/dist_gh_pages/.nojekyll` file so GitHub Pages serves all Flutter assets cleanly.
 
-1. **Canonical Slug Priority:** Derive the demo repo slug deterministically from `pubspec.yaml` (`name:`), parent `.git` `origin` repo name (`<parent_repo>-demo`), and `demo_config.json` (`appName`), so the target name stays identical across runs even after deleting `portfolio_assets/`.
+3. **Integrity & Source Code Protection Assertions (Anti-404 & Zero-Dart Guard):**
+   - Verify `portfolio_assets/dist_gh_pages/index.html` exists.
+   - Verify at least one Flutter engine entry file (`main.dart.js` or `flutter_bootstrap.js`) exists.
+   - Verify **zero `.dart` source files** exist anywhere inside `portfolio_assets/dist_gh_pages/` (delete any if found).
+   - Verify **zero `.git` directories** are created inside `portfolio_assets/dist_gh_pages/`.
 
-2. **Multi-Method GitHub Lookup (`gh CLI` / REST API / `git`):** Query `gh api "user/repos?per_page=100&type=owner"` (or `GET https://api.github.com/user/repos?per_page=100&type=owner`) matching any public `*-demo` repository across normalized candidate tokens (`<pubspec_name>`, `<parent_repo>`, `<app_name>`, hyphenless variants like `cleaningapp-demo` vs `cleaning-app-demo`), and check `GET /repos/<owner>/<demo_repo>/pages` (or `https://<owner>.github.io/<demo_repo>/`) to confirm if GitHub Pages is **already LIVE**.
+4. **Generate Local Preview, Folder Terminal Shortcut & Manual Hosting Assets:**
+   - Place `run_demo.bat` and `run_demo.sh` (local HTTP preview on port `5055`).
+   - Place `open_web_build_terminal.bat` and `open_web_build_terminal.sh` at `portfolio_assets/` root (simply opens a terminal directly inside `<PROJECT_PATH>/portfolio_assets/dist_gh_pages` and prints the exact full path + manual git reference commands without executing any git/GitHub action automatically).
+   - Place `vercel.json` and `netlify.toml` for optional drag-and-drop hosting.
+   - Generate `DEPLOYMENT_GUIDE.md` (and its PDF) with step-by-step manual instructions for publishing `<PROJECT_PATH>/portfolio_assets/dist_gh_pages` to GitHub Pages, Vercel, or Netlify — **always substituting the exact full absolute path (`<PROJECT_PATH>/portfolio_assets/dist_gh_pages`)** inside every step and terminal command (never leaving generic relative placeholders).
 
-3. **Never Create Duplicate `-demo` Repos / Reuse Already-Live GitHub Pages:**
+5. **Mandatory Pre-Handoff Completeness Gate (Populate ALL Folders, Hydrate Showcase & Export ALL PDFs BEFORE Pausing):**
+   - **NEVER pause to ask for the Live Demo URL while folders like `screen_gallery/`, `user_journeys/`, `reports/`, `demo_config.json`, or `.pdf` exports are still empty!**
+   - Before pausing for the user's Live Demo URL, complete the full Stage 7 & Stage 8 local synthesis first:
+     - Populate `screenshots/screenshot_index.md`, `portfolio/screen_gallery/README.md`, `portfolio/user_journeys/README.md`, `reports/execution_report.md`, `reports/screenshot_validation.md`, and `reports/limitations.md`.
+     - Populate `interactive_demo/demo_config.json` with the full Landing Page + Presentation schema (`appName`, `tagline`, `description`, `overview`, `features`, `userFlows` with `steps` & `mermaid`, `caseStudyHighlights`, `techStack`, `metrics`, `screens`, `comparisons`, `themes`).
+     - **App-Matched Brand Theme Extraction (`brandTheme`):** Extract the target Flutter app's exact color palette (`primary`, `primaryVariant`, `secondary`, `background`, `surface`, `surfaceElevated`, `text`, `textMuted`, `primaryRgb`, `secondaryRgb`, `mode`) from `AppColors` / `AppTheme` / `ThemeData` and include it under `"brandTheme"` in `demo_config.json` so `showcase_presentation.html` adopts the app's exact visual identity.
+     - **Detailed Mermaid Flowcharts + Pre-Rendered Inline SVGs:** Author genuinely detailed Mermaid flowcharts (including decision diamonds `{...}`, real route paths, Cubit/BLoC state emissions, and validation/fallback branches — never trivial 3-box placeholders). Pre-render every `userFlows[i].mermaid` to inline vector SVG (`mermaidSvg`) via Playwright + cached `mermaid@11` so `showcase_presentation.html` renders razor-sharp vector diagrams 100% offline over `file://` with zero raw Mermaid text.
+     - **Mandatory Offline Inline Hydration & Showcase Responsive QA Gate:** Inject `window.__PORTFOLIO_CONFIG__ = <full JSON>;` directly into `portfolio/presentations/showcase_presentation.html` AND `dist_gh_pages/showcase.html` so opening `showcase_presentation.html` over `file://` renders the complete App-Themed Product Landing Page + Executive Presentation immediately without CORS blank placeholders. After hydration, run a Playwright responsive audit on `showcase_presentation.html` at **Mobile (`390×844`)** and **Desktop (`1440×900`)** verifying:
+       - Zero horizontal overflow (`document.documentElement.scrollWidth <= window.innerWidth`).
+       - Compact single-row mobile sticky navbar (`header.navbar` height `<= 72px`) with working hamburger drawer.
+       - 100% app-matched `brandTheme` colors (zero mismatched default accent colors) and smooth scroll-reveal animations.
+       - All embedded Mermaid SVGs (`svg` count `>= userFlows.length`) and screenshots (`naturalWidth > 0`) render cleanly.
+     - Run `python scripts/generate_pdfs.py --root portfolio_assets` and verify that **every** `.md` and `.mmd` deliverable has a corresponding `.pdf` plus `Portfolio_Complete_Dossier.pdf`, with zero broken tables and zero raw Mermaid text.
 
-   - If an existing live GitHub Pages site (`https://<owner>.github.io/<demo_repo>/`) is found, surface its live URL directly inside `ask_question` and prioritize reusing it (`DEPLOY_REUSE_IF_LIVE=1`, skipping build/push entirely to save time and immediately injecting the verified URLs into reports/presentations), OR updating that exact same `<demo_repo>` in place (`git push --force`) if the user explicitly wants to publish new code changes.
+6. **Pause & Request the Live Demo URL from the User (Mandatory Human-in-the-Loop Handoff):**
+   - Once the web build is compiled, `portfolio_assets/dist_gh_pages/` is staged and verified, AND all local deliverables + PDFs + hydrated showcase are complete, **pause and send a clear message directly to the user** (waiting for their reply before Stage 9):
+     - Show the exact absolute path to the ready-to-deploy web build folder: `<PROJECT_PATH>/portfolio_assets/dist_gh_pages/`.
+     - Provide concise manual steps to deploy it on **GitHub Pages** (create a Public repo in browser -> update `<base href="/<repo-name>/">` in `index.html` if using a subpath -> upload files or push manually -> enable Pages in Settings -> Pages), **Vercel** (drag & drop `dist_gh_pages/`), **Netlify** (drag & drop `dist_gh_pages/`), or any static host they prefer.
+     - Explicitly ask the user to **paste their Live Demo URL** once deployed (e.g., `https://<username>.github.io/<repo-name>/` or `https://<app>.vercel.app`), or reply **`skip`** to continue with local-only links.
+   - **Wait for the user's reply** so they have a dedicated place to paste the live link.
 
-
-
-#### Mandatory Interactive Deployment Gate (`ask_question`):
-Prior to executing remote deployment or cloud staging, the agent **MUST** call the `ask_question` tool to determine the user's desired deployment scope:
-```json
-{
-  "questions": [
-    {
-      "question": "Which hosting and live simulator deployment strategy would you like for this project?",
-      "options": [
-        "(Recommended — 100% Anti-Suspension Safe) Deploy to a Unified Demos Hub repository (<owner>/flutter-demos) under a dedicated subpath /<project-name>/",
-        "Deploy to a standalone public repository (<project-name>-demo) — Prompt me to provide/create the repository URL safely",
-        "Stage deployment bundle and scripts locally without pushing now (generate dist_gh_pages and turnkey deployers)",
-        "Generate local screenshots, reports, PDFs, and in-place portfolio simulator only (zero remote GitHub deployment)"
-      ],
-      "is_multi_select": false
-    }
-  ]
-}
-```
-
-#### Execution Branches based on User Selection:
-- **Branch A1: Unified Demos Hub Deployment (`<owner>/flutter-demos/<project_name>/` — 100% Anti-Suspension Safe):**
-  - **The Anti-Suspension Guarantee:** GitHub's anti-abuse ML heuristics flag accounts that rapidly spawn new public repositories via API (`POST /user/repos`). The Unified Demos Hub architecture completely eliminates this risk: all project demos live inside a **single unified public repository** (default `<owner>/flutter-demos` or `<owner>/portfolio-demos`).
-  - **Zero Repeated Repo Creations:** On subsequent project runs, the skill NEVER calls repository creation APIs. It performs a standard Git commit/push to a dedicated project subdirectory:
-    - Live Simulator: `https://<owner>.github.io/<demos_hub>/<project_name>/live_demo.html`
-    - Standalone Flutter Web App: `https://<owner>.github.io/<demos_hub>/<project_name>/`
-  - **Multi-Project Non-Destructive Subdirectory Staging:**
-    1. Clone or fetch the `gh-pages` branch of `<demos_hub>` into `portfolio_assets/dist_gh_pages/`.
-    2. Create or update the target project subdirectory: `portfolio_assets/dist_gh_pages/<project_name>/`.
-    3. Copy all compiled Flutter Web artifacts (`index.html`, `main.dart.js`, `flutter_bootstrap.js`, `assets/`, `canvaskit/`) into `dist_gh_pages/<project_name>/`.
-    4. Copy simulator pages: `live_demo.html` -> `dist_gh_pages/<project_name>/live_demo.html`, `showcase.html` -> `dist_gh_pages/<project_name>/showcase.html`.
-    5. Rewrite `<base href="...">` inside `dist_gh_pages/<project_name>/index.html` to `<base href="/<demos_hub>/<project_name>/">`.
-    6. Ensure `dist_gh_pages/.nojekyll` exists at the root.
-    7. Commit and push: `git commit -m "feat(demos): update <project_name> live interactive demo"` to `gh-pages`.
-    8. Existing sibling demo directories (`cleaning-app/`, `calls-app/`) are 100% preserved.
-
-- **Branch A2: Standalone Public Repository with Mandatory Human-in-the-Loop Gate:**
-  - If the user explicitly selects a standalone single-project repository (`<project_name>-demo`):
-  - **Zero Blind Automated API Spawning:** The skill is strictly prohibited from blindly calling `POST /user/repos` without user verification.
-  - The skill asks the user to either:
-    1. Confirm/provide an existing repository URL, OR
-    2. Open GitHub in their browser, create an empty public repository `<project_name>-demo`, and paste the clone URL.
-  - Once confirmed, the skill stages the full compiled bundle and pushes cleanly via standard `git push`.
-
-- **Branch B: Manual / Staged Only (Bundle & Deployment Scripts Without Pushing):**
-  1. Compile the production web release and package `portfolio_assets/interactive_demo/web/`.
-  2. Stage the distribution bundle into `portfolio_assets/dist_gh_pages/`.
-  3. Generate turnkey 1-click deployers: `deploy_gh_pages.bat`, `deploy_gh_pages.sh`, `DEPLOYMENT_GUIDE.md`, `vercel.json`, and `netlify.toml`.
-  4. Provide local preview scripts (`run_demo.bat` on port 5055).
-  5. Do NOT initiate any remote Git push or GitHub repository creation. The user runs `deploy_gh_pages.bat` whenever they are ready.
-
-- **Branch C: Local Assets & Portfolio Showcase Only (Zero GitHub Calls):**
-  1. Skip remote GitHub deployment entirely.
-  2. Focus deliverables strictly on verified multi-device screenshots (Mobile, Tablet, Desktop), comparison compositions, Mermaid user flows, technical case study, and in-place personal portfolio injection.
+7. **Inject User-Provided Live Demo URL Across All Deliverables & Portfolio (Zero GitHub Actions):**
+   - When the user provides their `LIVE_DEMO_URL` (strip trailing `/` to form `LIVE_BASE`):
+     - Compute:
+       - `LIVE_APP`: `<LIVE_BASE>/` (or `<LIVE_BASE>/#/<initialRoute>` if `demo_config.json` defines a non-root `initialRoute`)
+       - `LIVE_SIMULATOR`: `<LIVE_BASE>/live_demo.html`
+       - `LIVE_SHOWCASE`: `<LIVE_BASE>/showcase.html`
+     - Automatically inject these URLs into every generated asset (matching the exact schema used by templates and Stage 9):
+       1. `portfolio_assets/interactive_demo/demo_config.json` (and copy to `portfolio_assets/dist_gh_pages/demo_config.json`) under `"deployment"`:
+          - `"live_base_url"`, `"live_simulator_url"`, `"standalone_app_url"`, `"showcase_presentation_url"`, and `"provider"` (inferred from host: `"GitHub Pages"`, `"Vercel"`, `"Netlify"`, or `"Custom Host"`).
+       2. `portfolio_assets/portfolio/presentations/live_demo.html` (and `dist_gh_pages/live_demo.html`): update `#standaloneLink` `href` to `LIVE_APP` and add/update `#liveBadge` `href` to `<LIVE_BASE>/`.
+       3. `portfolio_assets/portfolio/presentations/showcase_presentation.html` (and `dist_gh_pages/showcase.html`): update `#navLiveAppLink`, `#btnOpenSimulator`, and `#btnLaunchWebApp`.
+       4. **Stage 8 Reports & Executive PDFs**: include the live demo URLs in the generated Markdown reports and `Portfolio_Complete_Dossier.pdf`.
+       5. **Stage 9 Personal Portfolio Integration (`PORTFOLIO_PATH`)**: wire `LIVE_APP` and `LIVE_SIMULATOR` directly into the personal portfolio's project links, in-place interactive simulator (`portfolio_embed_simulator.html?appUrl=...`), `portfolio_integration_snippet.js`, or Flutter Web iframe component.
+   - If the user replies **`skip`**, proceed cleanly through Stages 7–9 using local relative paths (`./index.html` / `run_demo.bat`) without blocking.
+   - **Never** run `git commit`, `git push`, `gh`, or any GitHub API call at any point during or after URL injection.
 
 ---
 
@@ -718,9 +716,9 @@ Synthesize the verified analysis, responsive captures, and interactive demo into
 
 5. **`flows/*.mmd`**: Standalone Mermaid diagrams for each major flow.
 
-6. **`presentations/showcase_presentation.html` (100% Data-Driven from `demo_config.json`):** Premium dark-mode HTML presentation with **zero hardcoded project strings**, dynamically hydrated from `interactive_demo/demo_config.json` (and optional inline `window.__PORTFOLIO_CONFIG__` fallback):
+6. **`presentations/showcase_presentation.html` (Product Landing Page + Executive Presentation, 100% Data-Driven & Offline-Safe):** Premium dark-mode HTML presentation & product landing page with **zero hardcoded project strings**, dynamically hydrated from `interactive_demo/demo_config.json` AND **mandatory inline `window.__PORTFOLIO_CONFIG__`** injection so it renders 100% offline over `file://` (never showing generic placeholders):
 
-   - Expand `interactive_demo/demo_config.json` to follow this exact schema:
+   - Expand `interactive_demo/demo_config.json` to follow this complete Landing Page + Presentation schema:
 
      ```json
 
@@ -730,7 +728,7 @@ Synthesize the verified analysis, responsive captures, and interactive demo into
 
        "tagline": "<Project Subtitle / Domain Badge>",
 
-       "description": "<Concise Executive Architecture Description>",
+       "description": "<Full Executive Product Description>",
 
        "initialRoute": "/",
 
@@ -738,13 +736,55 @@ Synthesize the verified analysis, responsive captures, and interactive demo into
 
        "metrics": [
 
-         { "value": "12", "label": "Discovered Screens" },
+         { "value": "7", "label": "Discovered Screens" },
 
          { "value": "0", "label": "RenderFlex Overflows" },
 
          { "value": "4", "label": "Device Viewports" },
 
          { "value": "< 2s", "label": "Interactive Boot" }
+
+       ],
+
+       "overview": {
+
+         "problem": "<Real-world problem solved by the app>",
+
+         "solution": "<How the app solves it architecturally & functionally>",
+
+         "vision": "<Product vision & cross-platform value>",
+
+         "audience": "<Primary target users and stakeholders>"
+
+       },
+
+       "features": [
+
+         { "category": "Core", "status": "Core", "title": "<Feature Title>", "description": "<Concise capability summary>" }
+
+       ],
+
+       "userFlows": [
+
+         {
+
+           "id": "FLOW-01",
+
+           "title": "<Primary User Journey>",
+
+           "summary": "<What the user accomplishes>",
+
+           "steps": ["Step 1", "Step 2", "Step 3"],
+
+           "mermaid": "flowchart LR\n  A[Start] --> B[Action] --> C[Result]"
+
+         }
+
+       ],
+
+       "caseStudyHighlights": [
+
+         { "tag": "Architecture", "title": "<Decision Title>", "description": "<Trade-off & engineering rationale>" }
 
        ],
 
@@ -770,11 +810,7 @@ Synthesize the verified analysis, responsive captures, and interactive demo into
 
        "themes": [
 
-         { "title": "Light Mode", "subtitle": "Default Theme", "image": "../../screenshots/organized/01_light.png" },
-
-         { "title": "Dark Mode", "subtitle": "High Contrast", "image": "../../screenshots/organized/02_dark.png" },
-
-         { "title": "Arabic (RTL)", "subtitle": "Mirrored Layout", "image": "../../screenshots/organized/03_rtl.png" }
+         { "title": "Light Mode", "subtitle": "Default Theme", "image": "../../screenshots/organized/01_light.png" }
 
        ]
 
@@ -782,7 +818,7 @@ Synthesize the verified analysis, responsive captures, and interactive demo into
 
      ```
 
-   - Dynamically populates brand initials/title, hero copy, tech stack pills, metrics grid, `#screenSelect` viewer options, `#comparisons` cards, `#themes-rtl` gallery (auto-hidden if `<= 1` theme), and live simulator/app links.
+   - Dynamically populates brand initials/title, hero landing copy, tech stack pills, metrics grid, **Overview / Problem & Solution**, **Core Features & Architecture cards**, **Interactive User Flows with Mermaid v11 diagrams & step pills**, `#screenSelect` multi-device viewer, `#comparisons` matrices, **Case Study highlights & PDF Dossier links**, `#themes-rtl` gallery, and live simulator/app links.
 
 7. **`reports/execution_report.md` & `reports/limitations.md`**: Comprehensive test audit, responsive report summary, and environment notes.
 
@@ -1076,12 +1112,9 @@ When the user provides their personal portfolio path (`PORTFOLIO_PATH`) or appro
 
 - **Zero DevicePreview Artifacts:** Proactively inspect and disable `DevicePreview` on `local-demo` prior to capture so fake phone bezels never appear in tablet or desktop assets.
 
-- **Unified Demos Hub Architecture & Anti-Suspension Safety Protocol:** Prohibits rapid automated repository creation via API. Serves all project demos from a single unified repository (<owner>/flutter-demos/<project-name>/) or requires human-in-the-loop confirmation before creating standalone repositories, keeping developer accounts 100% safe from spam flags.
-- **Subpath-Safe Flutter Web & Anti-404 Complete Bundle Guarantee:** Build with `--no-tree-shake-icons --base-href "./"`, stage the complete compiled web bundle (`index.html`, `main.dart.js`, `flutter_bootstrap.js`, `assets/`, `canvaskit/`, `.nojekyll`) alongside `live_demo.html` into `dist_gh_pages/`, enforce hard pre-push file existence assertions (never push empty simulators without `index.html`)`, rewrite `dist_gh_pages/index.html` `<base href>` to `/<GH_REPO>/` on GitHub Pages deploy, synchronize root and `scripts/` launch/deploy scripts, and pass the automated live browser health check (>100 distinct colors, 0 console errors).
+- **Zero Automated GitHub Actions + User Live URL Handoff (100% Account-Safe):** Strictly prohibits creating GitHub repositories (`POST /user/repos`, `gh repo create`), activating GitHub Pages via API, or executing `git commit` / `git push` for deployment. Stage the compiled web bundle locally in `portfolio_assets/dist_gh_pages/` (with 0 `.dart` files and 0 `.git` directories), pause to give the user the build path + manual publish steps and ask for their deployed Live Demo URL (or `skip`), then inject that URL into `demo_config.json`, `live_demo.html`, `showcase_presentation.html`, reports/PDFs, and Stage 9 personal portfolio integration.
 
-- **Zero Duplicate Demo Repos & Fast GitHub Pages Reuse:** Always resolve canonical demo slugs deterministically (`pubspec.yaml` `name` / parent repo) and query GitHub (`gh CLI` / REST API `GET /user/repos` + `/pages`) before deploying so an existing public `*-demo` repo or live GitHub Pages deployment is detected across re-runs (even after deleting `portfolio_assets/`), reused cleanly via `DEPLOY_REUSE_IF_LIVE=1` to save time, or updated in place without ever creating duplicate repositories.
-
-- **Private Repo Isolation & Public Demo Guarantee:** Strictly isolate `portfolio_assets/dist_gh_pages/.git` from the parent project's `<PROJECT_PATH>/.git`. Never push compiled demo branches (`gh-pages`) into a Private source code repository, and never change a private source repository to Public. Always stage and deploy to an isolated, standalone **PUBLIC** `<project_name>-demo` repository containing zero `.dart` source files.
+- **Subpath-Safe Flutter Web & Anti-404 Complete Bundle Guarantee:** Build with `--no-tree-shake-icons --base-href "./"`, stage the complete compiled web bundle (`index.html`, `main.dart.js`, `flutter_bootstrap.js`, `assets/`, `canvaskit/`, `.nojekyll`) alongside `live_demo.html` and `showcase.html` into `dist_gh_pages/`, enforce hard file existence assertions (never stage empty simulators without `index.html`), synchronize root and `scripts/` launch scripts, and pass the automated live browser health check (>100 distinct colors, 0 console errors).
 
 - **Credential Safety:** Never expose production API keys, database passwords, or private backend data. Use seeded test data and sandboxed demo repositories.
 

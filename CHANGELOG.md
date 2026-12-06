@@ -2,6 +2,11 @@
 
 All notable architectural upgrades and releases for **FlutterFolio** (`flutterfolio`) are documented in this file.
 
+## [v1.6.0] — 2026-12-06
+### Changed (100% Zero-GitHub-Automation Safety Overhaul)
+- **Strict Local-Only Web Build & 100% Manual Hosting (Stage 6):** Completely removed `deploy_gh_pages.bat` and `deploy_gh_pages.sh` and prohibited generating any deployment scripts, GitHub repository creation (`POST /user/repos`, `gh repo create`), GitHub Pages API activation (`POST /repos/.../pages`), `git credential fill`, `git commit`, or `git push`.
+- **Manual Publishing Guide & Live Demo URL Handoff:** The skill now builds the production Flutter Web release, stages all static files (`index.html`, engine scripts, `assets/`, `live_demo.html`, `showcase.html`, `.nojekyll`, with 0 `.dart` files) into `portfolio_assets/dist_gh_pages/`, pauses to share the build path and manual hosting steps (GitHub Pages / Vercel / Netlify) while asking the user for their deployed Live Demo URL (or `skip`), and automatically injects the user-provided link across `demo_config.json`, `live_demo.html`, `showcase_presentation.html`, PDFs, and Stage 9 personal portfolio integration — without ever touching GitHub.
+
 ## [v1.5.0] — 2026-11-14
 ### Added & Changed
 - **Unified Demos Hub Architecture (Stage 6):** Replaced repetitive single-repo spawning (`<project>-demo`) with a unified multi-project hub architecture (`<owner>/flutter-demos/<project-name>/`). Multiple Flutter project demos now coexist within distinct subdirectories of a single public GitHub Pages repository, preserving sibling projects upon each deployment.
